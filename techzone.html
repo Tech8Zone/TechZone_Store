@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechZone — PC d’occasion testés & garantis</title>
+  <meta name="description" content="TechZone propose des PC reconditionnés et accessoires, testés pour la performance. Achat, échange, réparation et conseils. Casablanca, Maroc.">
+  <meta name="keywords" content="TechZone, PC d’occasion, reconditionné, Casablanca, Maroc, gaming, bureautique, réparation">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2300C853'/%3E%3Cpath d='M16 32h32M20 22h24M20 42h24' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:title" content="TechZone — PC d’occasion testés & garantis">
+  <meta property="og:description" content="Achat & vente de PC reconditionnés, gaming et pro. Livraison au Maroc.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    :root{
+      --bg:#0f1320; --card:#141a2a; --text:#e7ebf3; --muted:#a9b0c3; --brand:#00c853; --brand-2:#00bfa5;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    [data-theme="light"]{
+      --bg:#f7f9fc; --card:#ffffff; --text:#0b1220; --muted:#495470; --brand:#0d9488; --brand-2:#22c55e;
+      --shadow:0 8px 24px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:auto;padding:0 18px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;box-shadow:var(--shadow);border:0;cursor:pointer}
+    .btn.outline{background:transparent;border:2px solid var(--brand);color:var(--text)}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(0,200,83,.15);color:#9ff3c5;font-weight:600}
+    [data-theme="light"] .badge{background:rgba(13,148,136,.15);color:#0d9488}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(10px);background:color-mix(in oklab, var(--bg) 80%, transparent);z-index:50;border-bottom:1px solid color-mix(in oklab,var(--card),#000 15%)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;gap:10px;align-items:center}
+    .logo i{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-grid;place-items:center;color:white;font-weight:900}
+    .nav-links{display:flex;gap:16px;align-items:center}
+    .nav-links a{opacity:.85}
+    .nav-links a:hover{opacity:1}
+    .theme{border:0;background:transparent;color:var(--text);font-weight:700;cursor:pointer}
+    .skip{position:absolute;left:-9999px}
+    .skip:focus{left:12px;top:12px;z-index:1000;background:#000;color:#fff;padding:8px 10px;border-radius:8px}
+    .hero{padding:64px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:.3em 0}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid color-mix(in oklab,var(--card),#000 12%);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .card h3{margin:8px 0 6px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .section{padding:40px 0}
+    .section h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .product{display:flex;gap:12px;align-items:center}
+    .product img{width:90px;height:70px;border-radius:10px;object-fit:cover}
+    .kpis{display:flex;gap:18px;flex-wrap:wrap}
+    .kpi{background:var(--card);padding:12px 14px;border-radius:12px;min-width:120px;text-align:center;border:1px solid color-mix(in oklab,var(--card),#000 12%)}
+    .faq-item{border:1px solid color-mix(in oklab,var(--card),#000 12%);border-radius:12px;padding:12px;background:var(--card)}
+    .faq-q{width:100%;text-align:left;border:0;background:transparent;color:var(--text);font-weight:700;font-size:1rem;cursor:pointer}
+    .faq-a{display:none;margin-top:8px;color:var(--muted)}
+    form{display:grid;gap:10px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in oklab,var(--card),#000 12%);background:var(--card);color:var(--text)}
+    footer{padding:30px 0;border-top:1px solid color-mix(in oklab,var(--card),#000 15%);margin-top:30px}
+    .subtle{font-size:.9rem;color:var(--muted)}
+    .mobile-only{display:none}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .mobile-only{display:block}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "TechZone",
+    "description": "PC reconditionnés testés pour la performance, achat/vente/réparation.",
+    "address": {"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},
+    "telephone": "+212667247547",
+    "url": "https://example.com",
+    "sameAs": ["https://www.instagram.com/techzone","https://www.facebook.com/techzone"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header role="banner">
+    <div class="container">
+      <nav aria-label="Navigation principale">
+        <div class="logo" aria-label="TechZone">
+          <i>TZ</i><strong>TechZone</strong>
+        </div>
+        <div class="nav-links">
+          <a href="#produits">Produits</a>
+          <a href="#services">Services</a>
+          <a href="#avis">Avis</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" class="btn mobile-only">Contact</a>
+          <button class="theme" id="themeToggle" aria-label="Basculer thème">🌗</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="accueil">
+      <div>
+        <span class="badge">Garantie & Test multi-points</span>
+        <h1>PC d’occasion de <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">confiance</span> pour travail, études & gaming.</h1>
+        <p>On teste chaque machine (CPU, RAM, SSD, GPU, batterie). Conseils honnêtes, prix clairs, et livraison partout au Maroc.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#produits" class="btn">Voir les offres</a>
+          <a href="https://wa.me/212667247547?text=Salam%20TechZone%20🔧%20Bghit%20ma3lomat%20l%20PC" class="btn outline" aria-label="WhatsApp">WhatsApp</a>
+        </div>
+        <div class="kpis" style="margin-top:16px">
+          <div class="kpi"><strong>+500</strong><div class="subtle">PC vendus</div></div>
+          <div class="kpi"><strong>48h</strong><div class="subtle">Retour simple</div></div>
+          <div class="kpi"><strong>6 mois</strong><div class="subtle">Garantie</div></div>
+        </div>
+      </div>
+      <div aria-hidden="true">
+        <div class="card">
+          <img src="WhatsApp Image 2025-08-24 at 16.49.17.jpeg" alt="Showroom mockup">
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="produits" aria-labelledby="titre-produits">
+      <h2 id="titre-produits">Produits en vedette</h2>
+      <p class="muted">Exemples. Remplacez par vos vraies offres.</p>
+      <div class="cards">
+        <article class="card" aria-labelledby="p1">
+          <div class="product">
+            <img alt="Acer Nitro i7 + GTX 1060" src="NPN_acer-nitro-5-an515-52-un-q3lsi-004-gaming-laptop-8th-gen-core-i5-8gb-1tb-256gb-ssd-win10-4gb-graph-1752511786-removebg-preview.png">
+            <div>
+              <h3 id="p1">Acer Nitro — i7 8ème, GTX 1060 6GB</h3>
+              <div class="subtle">16 Go RAM, SSD 128 + HDD 1 To, 3–4h batterie</div>
+              <strong>4 700 MAD</strong>
+            </div>
+          </div>
+          <a class="btn" href="https://wa.me/212667247547?text=Salam%20Bghit%20Acer%20Nitro">Commander</a>
+        </article>
+        <article class="card" aria-labelledby="p2">
+          <div class="product">
+            <img alt="Tour Ryzen 3 3200G" src="PC_Gamer-removebg-preview.png">
+            <div>
+              <h3 id="p2">PC Bureau — Ryzen 3 3200G, 16 Go</h3>
+              <div class="subtle">SSD 256 + HDD 1 To, Alim 550W</div>
+              <strong>3 000 MAD</strong>
+            </div>
+          </div>
+          <a class="btn" href="https://wa.me/212667247547?text=Salam%20Bghit%20PC%20Bureau%203200G">Commander</a>
+        </article>
+        <article class="card" aria-labelledby="p3">
+          <div class="product">
+            <img alt="GTX 1060 vs 1650" src="R-removebg-preview.png">
+            <div>
+              <h3 id="p3">Cartes graphiques — GTX 1060 / GTX 1650</h3>
+              <div class="subtle">Occasion testée & garantie</div>
+              <strong>Dès 1 200 MAD</strong>
+            </div>
+          </div>
+          <a class="btn" href="https://wa.me/212667247547?text=Salam%20Bghit%20GPU">Commander</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="services" aria-labelledby="titre-services">
+      <h2 id="titre-services">Services</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Reconditionnement & test</h3>
+          <p class="muted">Nettoyage, pâte thermique, test RAM/SSD/GPU, mise à jour drivers et système.</p>
+        </div>
+        <div class="card">
+          <h3>Réparation rapide</h3>
+          <p class="muted">Écran, clavier, batterie, stockage. Devis gratuit.</p>
+        </div>
+        <div class="card">
+          <h3>Échange & reprise</h3>
+          <p class="muted">Ramenez votre ancien PC pour une remise immédiate.</p>
+        </div>
+        <div class="card">
+          <h3>Livraison & installation</h3>
+          <p class="muted">Casablanca et toute le Maroc, configuration sur place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="avis" aria-labelledby="titre-avis">
+      <h2 id="titre-avis">Avis clients</h2>
+      <div class="cards">
+        <div class="card"><p>“Service propre, PC khedam bzf !” — <strong>Yassine</strong></p></div>
+        <div class="card"><p>“Prix mzyanin, livraison srîa.” — <strong>Ikram</strong></p></div>
+        <div class="card"><p>“Conseils top pour choisir l’config.” — <strong>Hamza</strong></p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq" aria-labelledby="titre-faq">
+      <h2 id="titre-faq">FAQ</h2>
+      <div class="grid-2">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">La garantie couvre quoi ?</button>
+          <div class="faq-a">Matériel (hors casse/liquide) pendant 6 mois. Échange ou réparation.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Paiement & livraison ?</button>
+          <div class="faq-a">Espèces/transfer. Livraison 24–72h selon ville.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Puis-je tester avant d’acheter ?</button>
+          <div class="faq-a">Oui, test sur place sur vos logiciels/jeux.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Achetez-vous mon ancien PC ?</button>
+          <div class="faq-a">Oui, estimation rapide par WhatsApp avec photos/vidéo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Contact</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Par WhatsApp</h3>
+          <p class="muted">Réponse rapide 10:00–20:00.</p>
+          <a class="btn" href="https://wa.me/212667247547">+212 6 67 24 75 47</a>
+        </div>
+        <div class="card">
+          <h3>Formulaire</h3>
+          <form id="leadForm" aria-label="Demande de devis">
+            <input name="name" placeholder="Nom complet" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input name="phone" placeholder="Téléphone (optionnel)">
+            <textarea name="message" placeholder="Besoin / modèle souhaité" rows="4" required></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+            <div id="formMsg" class="subtle" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div>© <span id="year"></span> TechZone — Casablanca, Maroc</div>
+      <div class="subtle">IG: @techzone • FB: /techzone • Tél: +212 6 67 24 75 47</div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage
+    (function(){
+      const root = document.documentElement;
+      const saved = localStorage.getItem('tz-theme');
+      if(saved){ root.setAttribute('data-theme', saved); }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', cur);
+        localStorage.setItem('tz-theme', cur);
+      });
+      if(!saved){ // default dark
+        root.setAttribute('data-theme','dark');
+      }
+    })();
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const a = btn.nextElementSibling;
+        const open = a.style.display === 'block';
+        document.querySelectorAll('.faq-a').forEach(x => x.style.display='none');
+        document.querySelectorAll('.faq-q').forEach(x => x.setAttribute('aria-expanded','false'));
+        if(!open){ a.style.display='block'; btn.setAttribute('aria-expanded','true'); }
+      });
+    });
+
+    // Fake form handler (no backend): opens mailto with prefill
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name'); const email = data.get('email'); const phone = data.get('phone')||''; const msg = data.get('message');
+      const subject = encodeURIComponent('Demande TechZone — ' + name);
+      const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\nTel: ${phone}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:contact@techzone.ma?subject=${subject}&body=${body}`;
+      document.getElementById('formMsg').textContent = "Merci ! Votre messagerie s'ouvrira pour envoyer l'email.";
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
